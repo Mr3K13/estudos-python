@@ -2,6 +2,8 @@ print("\n         **** Bem vindo ****\n\nMarkin apresenta Calculadora de IMC\n")
 print("______________________________")
 peso = float(input("\nPorfavor inserir o peso: "))
 altura = float(input("\nPorfavor inserir a altura: "))
+if altura <= 0 or peso <= 0:
+    raise SystemExit("Peso e altura devem ser positivos.")
 imc = peso / (altura**2)
 print("______________________________")
 print(f"\nO IMC é de: {imc:.2f}\n")

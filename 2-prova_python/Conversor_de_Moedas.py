@@ -40,7 +40,7 @@ def menu():
          valor_f = valor * 825.53
          print(f"\nO seu valor foi: {valor_f} Kz\n\nObrigado por escolher a casa de câmbio Markin\n\n*********** Até uma proxima ***********\n")
    elif menu_v == 3:
-      menu_v2 = int(input("\nA primeira moeda selecionada foi: EURO\n\nPorfavor escolha para qual vai converter:\n1 - REAL \n2 - DOLLAR\n3 - KWANZA\n\nOpção: "))
+      menu_v2 = int(input("\nA primeira moeda selecionada foi: EURO\n\nPorfavor escolha para qual vai converter:\n1 - REAL \n2 - DOLLAR\n3 - EURO\n\nOpção: "))
       print("______________________________")
       if menu_v2 == 1:
          valor = float(input("\nA primeira foi: EURO\nA segunda foi:  REAL\n\nQuantos Euros quer converte em Reais?\n\nValor: "))
@@ -48,7 +48,7 @@ def menu():
          valor_f = valor * 5.34
          print(f"\nO seu valor foi: R${valor_f}\n\nObrigado por escolher a casa de câmbio Markin\n\n*********** Até uma proxima ***********\n")
       elif menu_v2 == 2 :
-         valor = float(input("\nA primeira foi: EURO\nA segunda foi:  EURO\n\nQuantos Euros quer converte em Dolares?\n\nValor: "))
+         valor = float(input("\nA primeira foi: EURO\nA segunda foi:  DOLLAR\n\nQuantos Euros quer converte em Dolares?\n\nValor: "))
          print("______________________________")
          valor_f = valor * 1.05
          print(f"\nO seu valor foi: ${valor_f}\n\nObrigado por escolher a casa de câmbio Markin\n\n*********** Até uma proxima ***********\n")
@@ -58,7 +58,7 @@ def menu():
          valor_f = valor * 867.83
          print(f"\nO seu valor foi: {valor_f} Kz\n\nObrigado por escolher a casa de câmbio Markin\n\n*********** Até uma proxima ***********\n")
    elif menu_v == 4:
-      menu_v2 = int(input("\nA primeira moeda selecionada foi: KWANZA\n\nPorfavor escolha para qual vai converter:\n1 - REAL \n2 - DOLLAR\n3 - KWANZA\n\nOpção: "))
+      menu_v2 = int(input("\nA primeira moeda selecionada foi: KWANZA\n\nPorfavor escolha para qual vai converter:\n1 - REAL \n2 - DOLLAR\n3 - EURO\n\nOpção: "))
       print("______________________________")
       if menu_v2 == 1:
          valor = float(input("\nA primeira foi: KWANZA\nA segunda foi:  REAL\n\nQuantas Kuanzas quer converte em Reais?\n\nValor: "))
