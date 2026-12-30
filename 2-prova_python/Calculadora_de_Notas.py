@@ -1,5 +1,7 @@
 print("\n         **** Bem vindo ****\n\nMarkin apresenta calculadora de notas")
 num_notas = int(input("\nQuantas notas deseja inserir? "))
+if num_notas <= 0:
+    raise SystemExit("Informe pelo menos uma nota.")
 soma_notas = 0
 for i in range(num_notas):
     nota = float(input(f"\nInsira a nota {i + 1}: "))

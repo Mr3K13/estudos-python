@@ -12,17 +12,22 @@ cidade = input("\nQual cidade você deseja?\nCidade: ")
 
 ## Api
 
-api_ = "ca061480330ca14b6adc15cdfbe2d4d3"
-link = f"https://api.openweathermap.org/data/2.5/weather?q={cidade}&appid={api_}&lang=pt_br"
-
-## Comunicação api
-
-requisicao    = requests.get(link)
-requisicao_d  = requisicao.json()
-descricao     = requisicao_d["weather"] [0] ["description"]
-temperatura_a = requisicao_d["main"]["temp"]     - 273.15
-temperatura_m = requisicao_d["main"]["temp_min"] - 273.15
-temperatura_M = requisicao_d["main"]["temp_max"] - 273.15
+import os
+api = os.getenv("OPENWEATHER_API_KEY")
+if not api:
+    raise SystemExit("Configure OPENWEATHER_API_KEY.")
+try:
+    resposta = requests.get("https://api.openweathermap.org/data/2.5/weather",
+                            params={"q": cidade, "appid": api, "lang": "pt_br", "units": "metric"},
+                            timeout=10)
+    resposta.raise_for_status()
+    dados = resposta.json()
+    descricao = dados["weather"][0]["description"]
+    temperatura_a, temperatura_m, temperatura_M = (
+        float(dados["main"][k]) for k in ("temp", "temp_min", "temp_max")
+    )
+except (requests.RequestException, ValueError, KeyError, IndexError, TypeError):
+    raise SystemExit("Não foi possível consultar o clima. Confira a cidade e tente novamente.") from None
 
 ## Resposta para o usuario
 

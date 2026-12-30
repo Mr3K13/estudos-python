@@ -1,16 +1,18 @@
+from pathlib import Path
+ARQUIVO = Path(__file__).with_name("tarefas.json")
 import json
 print("\n *********** Bem-vindos ***********")
 print("\nObrigado por escolher o Gerenciador Markin\n")
 def carregar_tarefas():
     try:
-        with open("tarefas.json", "r") as arquivo:
+        with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
             tarefas = json.load(arquivo)
     except FileNotFoundError:
         tarefas = []
     return tarefas
 
 def salvar_tarefas(tarefas):
-    with open("tarefas.json", "w") as arquivo:
+    with open(ARQUIVO, "w", encoding="utf-8") as arquivo:
         json.dump(tarefas, arquivo, indent=2)
 
 def listar_tarefas(tarefas):

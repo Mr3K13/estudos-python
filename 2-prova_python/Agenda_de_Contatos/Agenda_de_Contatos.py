@@ -40,10 +40,12 @@ linha.place(x=0,y=45)
 
 def mostrar_dados():
   global tree
+  for widget in frame_tabela.winfo_children():
+      widget.destroy()
   lista = ["Nome","Numero"]
   dados = ver_dados()
-  tree=ttk.Treeview(frame_tabela,selectmode="extended",columns=lista,show="headings")
-  sbv=ttk.Scrollbar(frame_tabela,orient="vertical",command=tree.xview)
+  tree=ttk.Treeview(frame_tabela,selectmode="browse",columns=lista,show="headings")
+  sbv=ttk.Scrollbar(frame_tabela,orient="vertical",command=tree.yview)
   sbh=ttk.Scrollbar(frame_tabela,orient="horizontal",command=tree.xview)
   tree.configure(yscrollcommand=sbv.set,xscrollcommand=sbh.set)
   tree.grid(column=0,row=0,sticky="nsew")
@@ -75,19 +77,20 @@ def inserir():
 
        
 def remover():
+    selecionados = tree.selection()
+    if not selecionados:
+        messagebox.showwarning("Dados", "Selecione um contato.")
+        return
+    contato = [tree.set(selecionados[0], coluna) for coluna in ("Nome", "Numero")]
     try:
-        treev_dados = tree.focus()
-        treev_dicionario = tree.item(treev_dados)
-        tree_lista = treev_dicionario["values"]
-        
-        telefone = str(tree_lista[1])
-        remover_dados(telefone)
-        messagebox.showinfo("Dados","Os dados foram deletados com sucesso")
-        for widget in frame_tabela.winfo_children():
-              widget.destroy()
-    except:
-        messagebox.showwarning("Dados","Por favor selecione uma informação na tabela")
-         
+        remover_dados(contato)
+    except (ValueError, OSError):
+        messagebox.showwarning("Dados", "Não foi possível remover o contato. Atualize a lista.")
+        return
+    mostrar_dados()
+    messagebox.showinfo("Dados", "Contato removido.")
+
+
 def procurar():
     telefone = procurar_e.get()
 

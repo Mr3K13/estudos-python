@@ -1,10 +1,12 @@
+from pathlib import Path
+ARQUIVO = Path(__file__).with_name("palavras.txt")
 import random
 print("\n *********** Bem Vindos ***********")
 print("\nObrigado por escolher a forca Markin")
 letras_tentativas = []
 chances = 5
 ganhou = False
-with open("palavras.txt", "r") as arquivo:
+with open(ARQUIVO, "r", encoding="utf-8") as arquivo:
     palavras = arquivo.read().splitlines()
 palavra = random.choice(palavras)
 
